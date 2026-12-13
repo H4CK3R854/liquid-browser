@@ -1,0 +1,21 @@
+/* Animations : uniquement transform + opacity (composées par le GPU, ~60 FPS, coût CPU minimal). */
+@keyframes tab-in   { from { opacity: 0; transform: translateY(-6px) scale(0.9); } to { opacity: 1; transform: none; } }
+@keyframes tab-out  { to   { opacity: 0; transform: scale(0.85); max-width: 0; padding: 0; margin: 0 -2px; } }
+@keyframes view-in  { from { opacity: 0; transform: translateY(8px) scale(0.99); } to { opacity: 1; transform: none; } }
+@keyframes rise     { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes slide    { from { transform: translateX(-100%); } to { transform: translateX(350%); } }
+@keyframes spin     { to { transform: rotate(360deg); } }
+
+.tab.enter   { animation: tab-in 0.28s var(--ease) both; }
+.tab.closing { animation: tab-out 0.2s ease-in forwards; pointer-events: none; }
+.spinner     { animation: spin 0.8s linear infinite; }
+
+/* Respect de la préférence système « réduire les animations ». */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .progress.on::before { transform: translateX(100%); }
+}

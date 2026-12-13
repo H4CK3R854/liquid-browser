@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liquid Browser</title>
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+
+    <header class="chrome">
+      <!-- Rangée 1 : onglets + contrôles de fenêtre (zone de glisser-déposer de la fenêtre) -->
+      <div class="tabstrip" data-tauri-drag-region>
+        <div id="tabs" class="tabs" role="tablist" data-tauri-drag-region></div>
+        <button id="btn-newtab" class="icon-btn small" title="Nouvel onglet (Ctrl+T)" aria-label="Nouvel onglet">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="spacer" data-tauri-drag-region></div>
+        <div class="win-controls">
+          <button id="win-min" class="win-btn" aria-label="Réduire"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+          <button id="win-max" class="win-btn" aria-label="Agrandir"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+          <button id="win-close" class="win-btn close" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Rangée 2 : barre d'outils flottante en verre -->
+      <div class="toolbar glass">
+        <button id="btn-back" class="icon-btn" title="Précédent (Alt+←)" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button id="btn-forward" class="icon-btn" title="Suivant (Alt+→)" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+        <button id="btn-reload" class="icon-btn" title="Actualiser (Ctrl+R)" aria-label="Actualiser"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></button>
+
+        <div class="address" id="address-wrap">
+          <span id="sec-icon" class="sec-icon" title="Connexion">
+            <svg class="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <svg class="i-warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+            <svg class="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          </span>
+          <input id="address" type="text" spellcheck="false" autocomplete="off" placeholder="Rechercher ou saisir une adresse" />
+        </div>
+
+        <button id="btn-bookmark" class="icon-btn" title="Ajouter aux favoris" aria-label="Favoris"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button>
+        <button id="btn-downloads" class="icon-btn" title="Téléchargements" aria-label="Téléchargements"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button>
+        <button id="btn-settings" class="icon-btn" title="Paramètres" aria-label="Paramètres"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+        <div id="progress" class="progress"></div>
+      </div>
+    </header>
+
+    <!-- Pages internes (nouvel onglet, paramètres…). Les pages web, elles, sont des webviews natives par-dessus. -->
+    <main id="page"></main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

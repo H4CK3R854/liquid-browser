@@ -1,0 +1,117 @@
+/* ==========================================================================
+   LIQUID GLASS — design tokens + matériau « verre »
+   Tout le thème passe par des variables : ajouter un thème = redéfinir ce bloc.
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+  --bg0: #04060c;
+  --bg1: #0b1222;
+  --orb1: rgba(61, 110, 255, 0.38);
+  --orb2: rgba(124, 72, 255, 0.26);
+  --orb3: rgba(0, 200, 255, 0.16);
+
+  --glass-bg: rgba(30, 35, 50, 0.5);
+  --glass-hi: rgba(255, 255, 255, 0.1);
+  --glass-lo: rgba(255, 255, 255, 0.025);
+  --glass-spec: rgba(255, 255, 255, 0.16);
+  --border: rgba(255, 255, 255, 0.11);
+  --border-hi: rgba(255, 255, 255, 0.3);
+  --hover: rgba(255, 255, 255, 0.09);
+
+  --text: #eceff5;
+  --text-2: #a0a9bc;
+  --text-3: #6b7488;
+  --accent: #4f8bff;
+  --accent-soft: rgba(79, 139, 255, 0.22);
+  --accent-glow: rgba(79, 139, 255, 0.5);
+  --danger: #ff6b7a;
+
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg0: #eef2fa;
+  --bg1: #dde6f6;
+  --orb1: rgba(80, 130, 255, 0.35);
+  --orb2: rgba(170, 120, 255, 0.25);
+  --orb3: rgba(0, 190, 255, 0.2);
+  --glass-bg: rgba(255, 255, 255, 0.5);
+  --glass-hi: rgba(255, 255, 255, 0.7);
+  --glass-lo: rgba(255, 255, 255, 0.2);
+  --glass-spec: rgba(255, 255, 255, 0.8);
+  --border: rgba(20, 30, 60, 0.1);
+  --border-hi: rgba(255, 255, 255, 0.95);
+  --hover: rgba(20, 30, 60, 0.07);
+  --text: #141a29;
+  --text-2: #4b5568;
+  --text-3: #7b8497;
+  --shadow: 0 12px 30px rgba(30, 50, 100, 0.16);
+}
+
+/* Fond d'ambiance : c'est CE que le verre floute. Statique = zéro coût CPU au repos. */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(60% 50% at 16% 10%, var(--orb1), transparent 70%),
+    radial-gradient(50% 45% at 86% 18%, var(--orb2), transparent 70%),
+    radial-gradient(60% 55% at 60% 105%, var(--orb3), transparent 70%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+}
+
+/* Le matériau : verre dépoli + reflet spéculaire + bord lumineux + ombre douce. */
+.glass {
+  position: relative;
+  background: linear-gradient(135deg, var(--glass-hi), var(--glass-lo)), var(--glass-bg);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid var(--border);
+  box-shadow:
+    inset 0 1px 0 var(--border-hi),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+    var(--shadow);
+}
+.glass::after { /* reflet diagonal discret */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, var(--glass-spec) 0%, transparent 36%);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* ---------- Boutons ---------- */
+.icon-btn, .win-btn {
+  display: grid; place-items: center;
+  width: 32px; height: 32px; flex: none;
+  border: 0; border-radius: 50%;
+  background: transparent; color: var(--text-2);
+  cursor: default;
+  transition: background 0.18s var(--ease), color 0.18s var(--ease), transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+.icon-btn svg, .win-btn svg {
+  width: 18px; height: 18px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.icon-btn:hover:not(:disabled) { background: var(--hover); color: var(--text); transform: scale(1.07); }
+.icon-btn:active:not(:disabled) { transform: scale(0.93); }
+.icon-btn:disabled { opacity: 0.3; }
+.icon-btn.small { width: 28px; height: 28px; }
+.icon-btn.active { color: #ffc94d; }
+.icon-btn.active svg { fill: currentColor; }
+.icon-btn:focus-visible, .btn:focus-visible, .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn {
+  padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--hover); color: var(--text); font: inherit; font-size: 13px;
+  transition: background 0.18s var(--ease), transform 0.18s var(--ease);
+}
+.btn:hover { background: var(--accent-soft); transform: translateY(-1px); }
+.btn.danger { color: var(--danger); }
